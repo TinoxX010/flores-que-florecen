@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796776330296,
+      "tag": "0000_floral_store",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796776403830,
+      "tag": "0001_product_image_access",
+      "breakpoints": true
+    }
+  ]
+}
