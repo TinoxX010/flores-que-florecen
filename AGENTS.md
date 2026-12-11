@@ -32,3 +32,5 @@ use the editor.
 ## Store conventions
 - Keep public validation and payment details in browser-safe modules, and privileged order writes in authenticated or validated server functions; this preserves SSR safety and prevents client-supplied totals.
 - Validate delivery dates in the store's business timezone and reject impossible calendar dates; UTC rollover must not reject same-day local deliveries.
+- Keep product categories linked by a cascading-update foreign key with restricted deletion; renamed categories must retain products and used categories must not be deleted.
+- Validate persisted cart data and give lines stable independent identifiers; editing a dedication must not merge a later selection into the wrong line.

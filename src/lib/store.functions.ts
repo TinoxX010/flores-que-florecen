@@ -1,5 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import type { Database } from '@/integrations/supabase/types';
@@ -66,7 +66,7 @@ export const submitInquiry = createServerFn({ method: 'POST' })
     return result.data;
   });
 
-async function requireAdmin(context: { supabase: any; userId: string }) {
+async function requireAdmin(context: { supabase: SupabaseClient<Database>; userId: string }) {
   const role = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
   if (role.error || !role.data) throw new Error('Esta cuenta no tiene permiso de administración.');
 }
@@ -102,10 +102,10 @@ export const saveProduct = createServerFn({ method: 'POST' })
     await requireAdmin(context);
     const { id, ...values } = data;
     const result = id
-      ? await context.supabase.from('products').update(values).eq('id', id)
-      : await context.supabase.from('products').insert(values);
+      ? await context.supabase.from('products').update(values).eq('id', id).select('id').single()
+      : await context.supabase.from('products').insert(values).select('id').single();
     if (result.error) throw result.error;
-    return { ok: true };
+    return { ok: true, id: result.data.id };
   });
 
 export const deleteProduct = createServerFn({ method: 'POST' })
@@ -113,7 +113,7 @@ export const deleteProduct = createServerFn({ method: 'POST' })
   .inputValidator((value: unknown) => z.string().uuid().parse(value))
   .handler(async ({ data, context }) => {
     await requireAdmin(context);
-    const result = await context.supabase.from('products').delete().eq('id', data);
+    const result = await context.supabase.from('products').delete().eq('id', data).select('id').single();
     if (result.error) throw result.error;
     return { ok: true };
   });
@@ -126,7 +126,7 @@ export const updateOrder = createServerFn({ method: 'POST' })
   }).parse(value))
   .handler(async ({ data, context }) => {
     await requireAdmin(context);
-    const result = await context.supabase.from('orders').update({ status: data.status }).eq('id', data.id);
+    const result = await context.supabase.from('orders').update({ status: data.status }).eq('id', data.id).select('id').single();
     if (result.error) throw result.error;
     return { ok: true };
   });
@@ -149,9 +149,9 @@ export const changeCategory = createServerFn({ method: 'POST' })
     }
     const result = data.id
       ? data.remove
-        ? await context.supabase.from('categories').delete().eq('id', data.id)
-        : await context.supabase.from('categories').update({ name: data.name }).eq('id', data.id)
-      : await context.supabase.from('categories').insert({ name: data.name });
+        ? await context.supabase.from('categories').delete().eq('id', data.id).select('id').single()
+        : await context.supabase.from('categories').update({ name: data.name }).eq('id', data.id).select('id').single()
+      : await context.supabase.from('categories').insert({ name: data.name }).select('id').single();
     if (result.error) throw result.error;
-    return { ok: true };
+    return { ok: true, id: result.data.id };
   });

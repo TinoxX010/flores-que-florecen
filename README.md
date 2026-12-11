@@ -26,7 +26,7 @@ Las fotografías usan el servicio de assets de Lovable; para otro alojamiento es
 
 - Reemplazar el catálogo de demostración por fotos, precios y stock reales desde la administración.
 - Crear y confirmar la cuenta autorizada `codecuboweb@gmail.com` desde `/auth`; el permiso se verifica en el servidor.
-- Proporcionar alias o CBU y titular para mostrar la transferencia en el checkout. Mientras tanto se coordina por WhatsApp.
+- El checkout muestra el alias MESSIPRO y el titular valentin irusta. Confirmar disponibilidad e importe final antes de transferir y enviar el comprobante por WhatsApp.
 - El costo de envío y la fecha solicitada se confirman con la florería; el total incluye solo productos.
 - WhatsApp abre el resumen preparado, pero el cliente debe tocar **Enviar**. No se realiza un cobro automático.
 - Publicar la web desde Lovable cuando los datos comerciales estén confirmados.

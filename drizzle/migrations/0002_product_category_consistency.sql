@@ -1,0 +1,1 @@
+ALTER TABLE public.products ADD CONSTRAINT products_category_fkey FOREIGN KEY (category) REFERENCES public.categories(name) ON UPDATE CASCADE ON DELETE RESTRICT; CREATE INDEX products_category_idx ON public.products(category);
