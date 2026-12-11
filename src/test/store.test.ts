@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { orderSchema } from '@/lib/store';
 
 const validOrder = {
@@ -26,6 +26,18 @@ describe('Reglas del pedido', () => {
 
   it('rechaza una fecha de entrega pasada', () => {
     expect(orderSchema.safeParse({ ...validOrder, delivery_date: '2020-01-01' }).success).toBe(false);
+  });
+
+  it('rechaza fechas que no existen en el calendario', () => {
+    expect(orderSchema.safeParse({ ...validOrder, delivery_date: '2099-02-31' }).success).toBe(false);
+  });
+
+  it('acepta hoy en Argentina aunque ya sea mañana en UTC', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-12T01:00:00Z'));
+    try {
+      expect(orderSchema.safeParse({ ...validOrder, delivery_date: '2026-12-11' }).success).toBe(true);
+    } finally { vi.useRealTimers(); }
   });
 
   it('conserva la dedicatoria y la personalización de cada producto', () => {

@@ -1,0 +1,1 @@
+export const bankTransfer = { alias: 'MESSIPRO', holder: 'valentin irusta' } as const;

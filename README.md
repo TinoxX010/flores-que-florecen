@@ -1,29 +1,32 @@
-# Welcome to your Lovable project
+# ¡Y que vivan las flores!
 
-This project was built with [Lovable](https://lovable.dev).
+Tienda floral de Villa Elisa: catálogo, categorías, personalización de productos, carrito persistente, checkout con transferencia o efectivo y resumen para WhatsApp. Incluye consultas de eventos y administración privada de productos, fotografías, stock, categorías y pedidos.
 
-## Build with Lovable
+## Conectar GitHub
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+En Lovable, abrir **Configuración del proyecto → Git → GitHub**, autorizar la cuenta y conectar el proyecto. Lovable crea un repositorio privado nuevo; no se puede vincular uno ya existente. La conexión y la publicación de la web son acciones separadas.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+El código incluye dependencias fijadas en `bun.lock`, pruebas y migraciones existentes. Los datos de clientes, pedidos, cuentas y archivos de Lovable Cloud no se trasladan por conectar GitHub. Las migraciones no se aplican automáticamente al sincronizar código.
 
-## Development
+## Desarrollo local
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requisitos: Bun y Node.js 22 o posterior.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install --frozen-lockfile
+bun run dev
+bun run test --maxWorkers=2
 ```
 
-## Built with
+La configuración pública utiliza `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. En Lovable se administra automáticamente. Fuera de Lovable, configurar el servicio de datos, almacenamiento, autenticación y las variables privadas de servidor en el alojamiento: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` y `SUPABASE_SERVICE_ROLE_KEY`. La clave privada de Lovable Cloud no se puede exportar; un alojamiento independiente necesita su propio servicio equivalente. Nunca guardar claves privadas ni sesiones en el repositorio. La configuración pública no es una contraseña; toda autorización debe seguir comprobándose en el servidor.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Las fotografías usan el servicio de assets de Lovable; para otro alojamiento es necesario conservarlas y adaptar sus URLs. El proyecto utiliza TanStack Start, React, TypeScript y Tailwind CSS, con servidor compatible con Cloudflare Workers.
+
+## Antes de recibir pedidos reales
+
+- Reemplazar el catálogo de demostración por fotos, precios y stock reales desde la administración.
+- Crear y confirmar la cuenta autorizada `codecuboweb@gmail.com` desde `/auth`; el permiso se verifica en el servidor.
+- Proporcionar alias o CBU y titular para mostrar la transferencia en el checkout. Mientras tanto se coordina por WhatsApp.
+- El costo de envío y la fecha solicitada se confirman con la florería; el total incluye solo productos.
+- WhatsApp abre el resumen preparado, pero el cliente debe tocar **Enviar**. No se realiza un cobro automático.
+- Publicar la web desde Lovable cuando los datos comerciales estén confirmados.

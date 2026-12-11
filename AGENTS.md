@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Store conventions
+- Keep public validation and payment details in browser-safe modules, and privileged order writes in authenticated or validated server functions; this preserves SSR safety and prevents client-supplied totals.
+- Validate delivery dates in the store's business timezone and reject impossible calendar dates; UTC rollover must not reject same-day local deliveries.

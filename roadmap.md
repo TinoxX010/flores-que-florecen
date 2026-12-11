@@ -1,4 +1,6 @@
 # Tienda floral
+- [ ] Finalizar revisión general y preparar documentación para conectar GitHub
+- [ ] Incorporar alias MESSIPRO y titular valentin irusta en checkout y verificar sus valores
 - [ ] Reparar compilación y completar navegación
 - [ ] Completar catálogo, filtros, ficha y carrito persistente
 - [ ] Completar checkout, confirmación y resumen de WhatsApp

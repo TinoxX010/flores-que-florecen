@@ -8,6 +8,7 @@ import { DatePicker } from '@/components/date-picker';
 import { useStore } from '@/components/store-provider';
 import { submitOrder } from '@/lib/store.functions';
 import { pageHead, orderSchema, money, cartTotal, whatsapp } from '@/lib/store';
+import { bankTransfer } from '@/lib/payment';
 
 export const Route = createFileRoute('/checkout')({
   head: () => pageHead('Finalizar pedido', 'Completá tus datos de entrega y prepará tu pedido floral en Villa Elisa.'),
@@ -21,6 +22,7 @@ function Checkout() {
   const submit = useServerFn(submitOrder);
   const [date, setDate] = useState<Date>();
   const [method, setMethod] = useState('Envío');
+  const [payment, setPayment] = useState('Transferencia');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [confirmed, setConfirmed] = useState<ConfirmedOrder | null>(null);
@@ -88,8 +90,9 @@ function Checkout() {
           <label>Método de entrega<select value={method} onChange={event => setMethod(event.target.value)}><option>Envío</option><option>Retiro</option></select></label>
           <label>Fecha deseada de entrega<DatePicker date={date} onChange={setDate} /></label>
           {method === 'Envío' && <label className="full">Dirección de entrega<input name="address" required minLength={5} maxLength={300} autoComplete="street-address" placeholder="Calle, número, localidad y referencias" /></label>}
-          <label className="full">Método de pago<select name="payment_method"><option>Transferencia</option><option>Efectivo</option></select></label>
-          <p className="help-text full">Los datos de transferencia o el pago en efectivo se coordinan al confirmar el pedido. No se realiza ningún cobro en esta página.</p>
+           <label className="full">Método de pago<select name="payment_method" value={payment} onChange={event => setPayment(event.target.value)}><option>Transferencia</option><option>Efectivo</option></select></label>
+           {payment === 'Transferencia' && <div className="full"><h3>Transferencia bancaria</h3><p>Alias: <strong>{bankTransfer.alias}</strong><br />Titular: <strong>{bankTransfer.holder}</strong></p><p className="help-text">Esperá la confirmación de disponibilidad y del importe final antes de transferir. Luego enviá el comprobante por WhatsApp.</p></div>}
+           <p className="help-text full">El pago se coordina al confirmar el pedido. No se realiza ningún cobro en esta página.</p>
           <label className="full">Observaciones <span className="text-muted-foreground">(opcional)</span><textarea name="notes" rows={3} maxLength={1000} placeholder="Contanos si hay algo más que debamos saber." /></label>
           {error && <p role="alert" className="error-note full">{error}</p>}
           <Button disabled={busy} className="full h-12" type="submit">{busy ? 'Guardando pedido…' : 'Confirmar pedido y abrir WhatsApp'}</Button>
